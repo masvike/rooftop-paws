@@ -1,0 +1,15 @@
+{
+  "name": "Rooftop Paws",
+  "short_name": "Rooftop Paws",
+  "description": "A one-finger cat jumping game: run across night rooftops, catch fish and don't fall.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1030",
+  "theme_color": "#0e1030",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
