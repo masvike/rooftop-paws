@@ -25,7 +25,9 @@ html,body{margin:0;height:100%;background:#0e1030;color:#fff;font-family:"Baloo 
 .panel .ic{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 #0003,inset 0 2px 0 #fff6}
 .panel .ic svg{width:26px;height:26px}
 .dist .ic{background:linear-gradient(180deg,#ffe08a,#ffbf3c)}
-.fishp .ic{background:linear-gradient(180deg,#a6ffe6,#43cdb8)}
+.fishp .ic{background:linear-gradient(180deg,#e3f6ff,#8fd0ff)}
+.fico{width:34px;height:auto;display:block;margin:-4px}
+.card .row .fico{width:30px;margin:-2px}
 .dist .v{line-height:1}
 .dist small{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--lilac);font-weight:600;margin-bottom:1px}
 .dist span{display:block;font-size:30px;font-weight:800;color:var(--amber);text-shadow:0 2px 0 #7a3e0e;min-width:2ch}
@@ -78,7 +80,7 @@ html,body{margin:0;height:100%;background:#0e1030;color:#fff;font-family:"Baloo 
 <div id="hud">
   <div class="panel dist"><div class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#6b3410"><ellipse cx="16" cy="21" rx="7" ry="5.6"/><ellipse cx="8" cy="13.5" rx="2.8" ry="3.4"/><ellipse cx="13" cy="9" rx="2.8" ry="3.5"/><ellipse cx="19" cy="9" rx="2.8" ry="3.5"/><ellipse cx="24" cy="13.5" rx="2.8" ry="3.4"/></g></svg></div><div class="v"><small>Distance</small><span id="dist">0</span></div></div>
   <div class="right">
-    <div class="panel fishp"><div class="ic"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 12Q12 2 23 5.5l8-4.5-2.4 11 2.4 11-8-4.5Q12 22 3 12z" fill="#eafff8" stroke="#0f5d5a" stroke-width="2" stroke-linejoin="round"/><path d="M14 7q3 5 0 10" stroke="#0f5d5a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="9" cy="10.5" r="1.9" fill="#1d1a2b"/></svg></div><span id="fishv">0</span></div>
+    <div class="panel fishp"><div class="ic"><img class="fico" alt=""></div><span id="fishv">0</span></div>
     <button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff8a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
 </div>
@@ -105,7 +107,7 @@ html,body{margin:0;height:100%;background:#0e1030;color:#fff;font-family:"Baloo 
     <div class="lbl">Score</div>
     <div class="big" id="final">0</div>
     <span class="new" id="newb">New best!</span>
-    <div class="row"><div><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 12Q12 2 23 5.5l8-4.5-2.4 11 2.4 11-8-4.5Q12 22 3 12z" fill="#7ff0d0" stroke="#0f5d5a" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.9" fill="#1d1a2b"/></svg><span><b id="ofish">0</b>fish</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-6 3.3 1.4-6.5-4.9-4.5 6.6-.7z" fill="#ffd36b" stroke="#a8601a" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b id="obest">0</b>best</span></div></div>
+    <div class="row"><div><img class="fico" alt=""><span><b id="ofish">0</b>fish</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-6 3.3 1.4-6.5-4.9-4.5 6.6-.7z" fill="#ffd36b" stroke="#a8601a" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b id="obest">0</b>best</span></div></div>
     <button id="again"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="#4a2400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10.5A5.5 5.5 0 1 1 13.4 6"/><path d="M14 2.5v4h-4"/></svg>Play again</button>
   </div>
 </div>
@@ -228,7 +230,7 @@ function ensureCache(){
   cache.layers=[far,
     buildLayer({seed:53,base:.84,col:'#1e1f52',rim:'#2d306e',haze:'#382f74',win:'#ffc861',wa:.45,hmin:60,hmax:150,sp:.32})];
   cache.clouds=[buildCloud(3,.85),buildCloud(7,.6),buildCloud(12,.95)];
-  cache.puff=buildPuff();cache.fish=buildFish();
+  cache.puff=buildPuff();cache.fish=buildFish();{const u=cache.fish.c.toDataURL();document.querySelectorAll('.fico').forEach(i=>{if(i.src!==u)i.src=u})}
 }
 function buildSky(){
   const [c,g]=oc(W,H);
@@ -253,22 +255,46 @@ function buildCloud(seed,sz){
 function buildPuff(){const s=64,[c,g]=oc(s,s),q=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);q.addColorStop(0,'#ffffffff');q.addColorStop(.45,'#ffffff99');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(0,0,s,s);return c}
 function vignette(g){const q=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.45,W/2,H*.5,Math.max(W,H)*.8);q.addColorStop(0,'#05061a00');q.addColorStop(1,'#05061a70');g.fillStyle=q;g.fillRect(0,0,W,H)}
 function buildFish(){
-  const s=U*1.1,w=64*s,h=50*s,[c,g]=oc(w,h);g.translate(w/2,h/2);
-  const q=g.createRadialGradient(0,0,0,0,0,25*s);q.addColorStop(0,'#8ff8dc66');q.addColorStop(1,'#8ff8dc00');g.fillStyle=q;g.fillRect(-w/2,-h/2,w,h);
+  const s=U*1.15,w=66*s,h=52*s,[c,g]=oc(w,h);g.translate(w/2,h/2);
+  const q=g.createRadialGradient(0,0,0,0,0,26*s);q.addColorStop(0,'#9ff6ff55');q.addColorStop(1,'#9ff6ff00');g.fillStyle=q;g.fillRect(-w/2,-h/2,w,h);
   g.scale(s,s);g.lineJoin='round';g.lineCap='round';
+  const body=()=>{g.beginPath();g.moveTo(-18,0);g.bezierCurveTo(-17,-10,-6,-13.5,3,-11);g.bezierCurveTo(10,-9,13,-4,13,0);g.bezierCurveTo(13,4,10,9,3,11);g.bezierCurveTo(-6,13.5,-17,10,-18,0);g.closePath()};
+  const fin=(grad)=>{g.fillStyle=grad;g.fill();g.strokeStyle='#c4573f66';g.lineWidth=1;g.stroke()};
   // tail
-  g.fillStyle='#ff9d7e';g.strokeStyle='#8a3a3a';g.lineWidth=1.8;g.beginPath();g.moveTo(9,-1);g.quadraticCurveTo(14,-6,19,-12);g.quadraticCurveTo(16,0,19,12);g.quadraticCurveTo(14,6,9,1);g.closePath();g.fill();g.stroke();
-  g.strokeStyle='#d9665a';g.lineWidth=1;g.beginPath();g.moveTo(12,-2);g.lineTo(16,-7);g.moveTo(12,2);g.lineTo(16,7);g.stroke();
-  // fins
-  g.fillStyle='#ff9d7e';g.strokeStyle='#8a3a3a';g.lineWidth=1.6;g.beginPath();g.moveTo(-6,-8);g.quadraticCurveTo(0,-15,6,-8.5);g.closePath();g.fill();g.stroke();
-  // body
-  const bg=g.createLinearGradient(0,-11,0,11);bg.addColorStop(0,'#c5fff0');bg.addColorStop(.5,'#5fdcc8');bg.addColorStop(1,'#2aa39d');
-  g.fillStyle=bg;g.strokeStyle='#145e63';g.lineWidth=2;g.beginPath();g.moveTo(-17,0);g.quadraticCurveTo(-8,-12,4,-9);g.quadraticCurveTo(11,-6,11,0);g.quadraticCurveTo(11,6,4,9);g.quadraticCurveTo(-8,12,-17,0);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#ffffff70';g.beginPath();g.ellipse(-3,-5.5,8,2.4,-.08,0,6.283);g.fill();
-  g.strokeStyle='#2b9e96';g.lineWidth=1.1;for(const sx of [-1,4]){for(const sy of [-2,3]){g.beginPath();g.arc(sx,sy,2.6,-1.2,1.2);g.stroke()}}
-  g.strokeStyle='#145e63';g.lineWidth=1.4;g.beginPath();g.moveTo(-8,-6);g.quadraticCurveTo(-5,0,-8,6);g.stroke();
-  g.fillStyle='#fff';g.beginPath();g.arc(-11.5,-1.8,3,0,6.283);g.fill();g.fillStyle='#1d1a2b';g.beginPath();g.arc(-12,-1.6,1.8,0,6.283);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-12.6,-2.5,.7,0,6.283);g.fill();
-  g.fillStyle='#ff8fa8';g.beginPath();g.arc(-11,3.2,1.3,0,6.283);g.fill();
+  let tg=g.createLinearGradient(10,0,23,0);tg.addColorStop(0,'#ff9a5c');tg.addColorStop(1,'#ffcf7a');
+  g.beginPath();g.moveTo(10,-2);g.bezierCurveTo(14,-6,18,-13,23,-13);g.bezierCurveTo(21,-5,21,5,23,13);g.bezierCurveTo(18,13,14,6,10,2);g.closePath();fin(tg);
+  g.strokeStyle='#ffffff70';g.lineWidth=.9;g.beginPath();g.moveTo(14,-3);g.quadraticCurveTo(17,-7,20,-10);g.moveTo(14,3);g.quadraticCurveTo(17,7,20,10);g.stroke();
+  // top fin
+  tg=g.createLinearGradient(0,-17,0,-9);tg.addColorStop(0,'#ffd27e');tg.addColorStop(1,'#ff8a55');
+  g.beginPath();g.moveTo(-7,-10.5);g.bezierCurveTo(-4,-18,4,-18,8,-9.5);g.closePath();fin(tg);
+  // body: lit from the top left
+  let bg=g.createRadialGradient(-7,-6,1,-2,0,19);bg.addColorStop(0,'#d9fbff');bg.addColorStop(.35,'#5fd6f0');bg.addColorStop(.8,'#2a8fd0');bg.addColorStop(1,'#1d5fa8');
+  body();g.fillStyle=bg;g.fill();
+  g.save();body();g.clip();
+  // golden belly sheen
+  let yb=g.createLinearGradient(0,2,0,12);yb.addColorStop(0,'#ffe9a000');yb.addColorStop(.6,'#ffe39acc');yb.addColorStop(1,'#ffc86ccc');g.fillStyle=yb;g.fillRect(-20,0,36,14);
+  // scales
+  g.strokeStyle='#ffffff38';g.lineWidth=1;for(const sx of [-3,2,7])for(const sy of [-4,1]){g.beginPath();g.arc(sx,sy,3,-1.3,1.3);g.stroke()}
+  // soft shade at the bottom edge + rim light on top
+  g.fillStyle='#0b2f6a30';g.beginPath();g.ellipse(0,13,20,5,0,0,6.283);g.fill();
+  g.strokeStyle='#ffffffa0';g.lineWidth=1.4;g.beginPath();g.moveTo(-15,-5);g.bezierCurveTo(-11,-10,-3,-12,4,-10.5);g.stroke();
+  g.restore();
+  body();g.strokeStyle='#17508c88';g.lineWidth=1.1;g.stroke();
+  // gill + side fin
+  g.strokeStyle='#1a5fa060';g.lineWidth=1.2;g.beginPath();g.moveTo(-8,-6);g.quadraticCurveTo(-5.5,0,-8,6);g.stroke();
+  tg=g.createLinearGradient(-6,2,0,8);tg.addColorStop(0,'#ffcf7a');tg.addColorStop(1,'#ff8a55');
+  g.beginPath();g.moveTo(-5,3);g.bezierCurveTo(-2,2,2,4,1,8);g.bezierCurveTo(-2,8,-4,6,-5,3);g.closePath();fin(tg);
+  // specular highlight
+  g.fillStyle='#ffffffd0';g.beginPath();g.ellipse(-6,-7.5,5,1.8,-.25,0,6.283);g.fill();
+  g.fillStyle='#ffffff90';g.beginPath();g.arc(2,-8.6,1.1,0,6.283);g.fill();
+  // big glossy eye
+  g.fillStyle='#fff';g.beginPath();g.arc(-11.5,-2,3.6,0,6.283);g.fill();
+  const eg=g.createRadialGradient(-12.4,-2.6,.3,-12,-1.8,2.6);eg.addColorStop(0,'#3b4a7a');eg.addColorStop(1,'#141a33');
+  g.fillStyle=eg;g.beginPath();g.arc(-12,-1.8,2.5,0,6.283);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(-12.9,-2.8,1,0,6.283);g.fill();g.beginPath();g.arc(-11.2,-.9,.45,0,6.283);g.fill();
+  // smile + cheek
+  g.strokeStyle='#17508c';g.lineWidth=.9;g.beginPath();g.moveTo(-16.6,2.4);g.quadraticCurveTo(-15.4,3.6,-14.2,2.8);g.stroke();
+  g.fillStyle='#ff8fa880';g.beginPath();g.ellipse(-10,3.4,1.8,1.1,0,0,6.283);g.fill();
   return {c,w,h};
 }
 // background skyline: a seamless strip pre-rendered once, so every building keeps its shape while scrolling
